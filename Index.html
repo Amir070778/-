@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS Parfum | Нишевая Парфюмерия в Нальчике</title>
+    <meta name="description" content="Магазин нишевой парфюмерии BS Parfum в Нальчике. Ул. Гоголя, 39. Лучшие ароматы, высокая стойкость.">
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Иконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Переменные --- */
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-hover: #c5a028;
+            --bg-dark: #0f0f0f;
+            --bg-card: #1c1c1c;
+            --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            --text-light: #f4f4f4;
+            --text-grey: #aaaaaa;
+            --border-color: #333333;
+        }
+
+        /* --- Сброс и Базовые стили --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed; /* Фон фиксируется при скролле */
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- Контейнер --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Кнопки --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-gold);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .btn-filled {
+            background-color: var(--primary-gold);
+            color: #000;
+            border-color: var(--primary-gold);
+        }
+
+        .btn-filled:hover {
+            background-color: var(--primary-gold-hover);
+        }
+
+        /* --- Заголовки секций --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-grey);
+            font-size: 1rem;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #ddd;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-gold);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://avatars.mds.yandex.net/get-altay/16157592/2a0000019aef5a9a65ba7db00309a31d3eb1/XXXL') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Features --- */
+        #features {
+            padding: 80px 0;
+            background-color: rgba(20, 20, 20, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+
+        /* --- Gallery --- */
+        #gallery {
+            padding: 60px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .gallery-item img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Catalog --- */
+        #catalog {
+            padding: 80px 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-img-wrapper img {
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- Reviews --- */
+        #reviews {
+            padding: 80px 0;
+            background-color: rgba(15, 15, 15, 0.8);
+        }
+
+        .reviews-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            max-height: 1200px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .reviews-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+        .reviews-wrapper::-webkit-scrollbar-track {
+            background: #111;
+        }
+        .reviews-wrapper::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        .review-card {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .user-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #333, #555);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+
+        .user-meta h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #eee;
+            margin: 0;
+        }
+
+        .user-meta span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-grey);
+        }
+
+        .review-date {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: #ccc;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .stars {
+            color: var(--primary-gold);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- Amenities --- */
+        #amenities {
+            padding: 60px 0;
+            background-color: #141414;
+        }
+
+        .amenities-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .amenity-badge {
+            background: #222;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #333;
+        }
+
+        .amenity-badge i {
+            color: var(--primary-gold);
+        }
+
+        /* --- Footer (Compact) --- */
+        footer {
+            background-color: #050505;
+            padding: 40px 0 20px;
+            border-top: 1px solid #222;
+            font-size: 0.85rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-grey);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-gold);
+            padding-left: 5px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--text-grey);
+        }
+        
+        .contact-row i {
+            margin-top: 4px; /* Align icon with multiline text */
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 35px;
+            height: 35px;
+            background: #222;
+            color: var(--primary-gold);
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: #000;
+        }
+
+        .schedule-box {
+            background: #151515;
+            padding: 15px;
+            border-left: 2px solid var(--primary-gold);
+            border-radius: 4px;
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .schedule-item span:last-child {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #111;
+            color: #555;
+            font-size: 0.75rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            nav { display: none; } 
+            .reviews-wrapper { max-height: none; overflow: visible; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .contact-row { justify-content: center; }
+            .amenities-list { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">BS Parfum</a>
+            <nav>
+                <ul>
+                    <li><a href="#features">О нас</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#amenities">Услуги</a></li>
+                    <li><a href="#footer">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="hero">
+            <div class="container hero-content">
+                <h1>BS Parfum <br> <span style="color: var(--primary-gold)">Нальчик</span></h1>
+                <p>Лучший магазин нишевой парфюмерии в городе. Качество, стойкость и сервис, которые покорят вас с первого раза.</p>
+                <a href="#catalog" class="btn btn-filled">Выбрать аромат</a>
+                <a href="#footer" class="btn" style="margin-left: 10px; color: #fff; border-color: #fff;">Как проехать</a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Почему мы?</h2>
+                    <p>Ценим каждого клиента и качество нашего продукта</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-medal feature-icon"></i>
+                        <h3>Топовое качество</h3>
+                        <p>Стойкость 10/10. Ароматы держатся весь день.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-user-group feature-icon"></i>
+                        <h3>Эксперты</h3>
+                        <p>Менеджеры помогут с выбором, поняв с полуслова.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-box-open feature-icon"></i>
+                        <h3>Доставка</h3>
+                        <p>Отправляем по всей России. Быстрый самовывоз.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-certificate feature-icon"></i>
+                        <h3>Подарки</h3>
+                        <p>Подарочные сертификаты и красивая упаковка.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 30px;">
+                    <h2>Атмосфера бутика</h2>
+                    <p>Вдохновение и эстетика в каждом кадре</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://avatars.mds.yandex.net/get-altay/19555209/2a0000019aef5a98221033cd85fbfac4e600/XXXL" alt="Атмосфера"></div>
+                    <div class="gallery-item"><img src="https://avatars.mds.yandex.net/get-altay/15629777/2a0000019aef72ab66c97995c7fce1bd0ab0/XXXL" alt="Бутылочки"></div>
+                    <div class="gallery-item"><img src="https://avatars.mds.yandex.net/get-altay/18005133/2a0000019aef72b63c024342fef6ec34cbaf/XXXL" alt="Интерьер"></div>
+                    <div class="gallery-item"><img src="https://avatars.mds.yandex.net/get-altay/16413591/2a0000019aef5a93f9dcc32fe1d179e73782/XXXL" alt="Детали"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog -->
+        <section id="catalog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Каталог</h2>
+                    <p>Бестселлеры, которые полюбили наши клиенты</p>
+                </div>
+                <div class="product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://ir.ozone.ru/s3/multimedia-b/6497729747.jpg" alt="Kirke">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kirke</h3>
+                            <p style="color:#888; font-size:0.9rem;">Обволакивающая сладость и мощь</p>
+                            <a href="tel:+79657690707" class="btn" style="width:100%; margin-top:10px; font-size:0.8rem;">Заказать звонок</a>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://basket-30.wbbasket.ru/vol5985/part598509/598509129/images/big/1.webp" alt="Tragedy of Lord">
+                        </div>
+                        <div class="product-info">
+                            <h3>Tragedy of Lord</h3>
+                            <p style="color:#888; font-size:0.9rem;">Древесный шедевр</p>
+                            <a href="tel:+79657690707" class="btn" style="width:100%; margin-top:10px; font-size:0.8rem;">Заказать звонок</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 6 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://avatars.mds.yandex.net/get-altay/19672327/2a0000019aef5a123ff543648413ed24b3d7/XXXL" alt="Other Scent">
+                        </div>
+                        <div class="product-info">
+                            <h3>Best Sellers</h3>
+                            <p style="color:#888; font-size:0.9rem;">Смотреть весь ассортимент</p>
+                            <a href="#footer" class="btn btn-filled" style="width:100%; margin-top:10px; font-size:0.8rem;">Связаться</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews (All 24) -->
+        <section id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Отзывы клиентов</h2>
+                    <p>Нам доверяют более 500 покупателей. Реальные отзывы.</p>
+                </div>
+                
+                <div class="reviews-wrapper">
+                    
+                    <!-- 1 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">ДБ</div>
+                                <div class="user-meta">
+                                    <h4>Джамиля Байсиева</h4>
+                                    <span>Знаток 5 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">12 дек 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Очень хороший бутик, постоянно беру там парфюм. Менеджеры по продажам всегда помогают с выбором и качественно консультируют.</p>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">ЛШ</div>
+                                <div class="user-meta">
+                                    <h4>Лалина Шурдумова</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">26 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Для меня, как для капризного ценника парфюмерии, магазин оказался находкой. Стойкость 10/10. Качество на высшем уровне.</p>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">А</div>
+                                <div class="user-meta">
+                                    <h4>Анна</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">24 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Хочу выразить огромную благодарность магазину за высокий уровень сервиса и широкий ассортимент! Сотрудники всегда рады помочь.</p>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">LP</div>
+                                <div class="user-meta">
+                                    <h4>Lolita Pshu</h4>
+                                    <span>Знаток 3 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">28 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Самый лучший магазин парфюма, о такой стойкости можно только мечтать. На протяжении всего дня делают комплименты аромату.</p>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">МС</div>
+                                <div class="user-meta">
+                                    <h4>Murat Sozaev</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">25 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Мой самый любимый магазин, покупаю парфюм только там. Удобные локации внутри города. Всегда большой выбор.</p>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">З</div>
+                                <div class="user-meta">
+                                    <h4>Заур0319</h4>
+                                    <span>Знаток 5 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">5 мая 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">С порога окунаешься в ту самую атмосферу, где тебя одновременно встречают и деликатно помогают с выбором.</p>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">КБ</div>
+                                <div class="user-meta">
+                                    <h4>Камбулат Б</h4>
+                                    <span>Знаток 4 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">24 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Отличный парфюмерный бутик! Качество топовое! Большой выбор, неоднократно делали подарки, однозначно рекомендую.</p>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">MD</div>
+                                <div class="user-meta">
+                                    <h4>Marina Dan</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">24 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Знакома с ними еще со времен "подземелья". О любви к BS могу говорить очень долго. Лучший бутик в Нальчике!</p>
+                    </div>
+
+                    <!-- 9 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">АА</div>
+                                <div class="user-meta">
+                                    <h4>Аскер А.</h4>
+                                    <span>Знаток 6 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">14 мая 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Держите ароматы, которые запали в душу: кирке, трагедия лорда, белый шоколад, молекула. Очень доволен!</p>
+                    </div>
+
+                    <!-- 10 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">I</div>
+                                <div class="user-meta">
+                                    <h4>innasunsh</h4>
+                                    <span>Знаток 4 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">5 мая 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Классный магазин! Привлекает дизайн и атмосфера! Обслуживание на высшем уровне, советую заглянуть к ребятам.</p>
+                    </div>
+
+                    <!-- 11 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">БО</div>
+                                <div class="user-meta">
+                                    <h4>Басир О.</h4>
+                                    <span>Знаток 3 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">27 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">На данный момент лучший бутик парфюмерии в Нальчике. Широкий ассортимент и качество парфюма выше всех похвал.</p>
+                    </div>
+
+                    <!-- 12 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">AR</div>
+                                <div class="user-meta">
+                                    <h4>Alim Rain</h4>
+                                    <span>Знаток 4 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">14 мая 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Особенно рекомендую Монтабако и Трагедию лорда, отличные ароматы, долго держатся и цена очень приятная.</p>
+                    </div>
+
+                    <!-- 13 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">IN</div>
+                                <div class="user-meta">
+                                    <h4>Инкогнито 9401</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">24 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Очень крутое обслуживание. Работают реально проффесионалы! Подобрали парфюм, поняв все с полуслова. Качество огонь!</p>
+                    </div>
+
+                    <!-- 14 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">DK</div>
+                                <div class="user-meta">
+                                    <h4>Dope K.</h4>
+                                    <span>Знаток 3 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">24 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Самый лучший парфюмерный бутик, года 3-4 покупаю только здесь. Качество парфюма высокое, очень долго держится.</p>
+                    </div>
+
+                    <!-- 15 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">К</div>
+                                <div class="user-meta">
+                                    <h4>Камбул</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">5 мая 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Пацаны вообще ребята. Могут-делают, респект! Классный магазин с духами на любой вкус.</p>
+                    </div>
+
+                    <!-- 16 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">FM</div>
+                                <div class="user-meta">
+                                    <h4>Fatima Murtazova</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">26 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Очень быстро помогли выбрать парфюм, парфюм стойкий, со шлейфом!</p>
+                    </div>
+
+                    <!-- 17 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">АУ</div>
+                                <div class="user-meta">
+                                    <h4>А.У.</h4>
+                                    <span>Знаток 6 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">10 июня 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Качественный парфюм. Хорошее обслуживание, продавцы помогут вам с выбором.</p>
+                    </div>
+
+                    <!-- 18 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">АС</div>
+                                <div class="user-meta">
+                                    <h4>Адам Суншев</h4>
+                                    <span>Знаток 2 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">5 мая 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Хороший магазин парфюма, большой ассортимент и оптимальные цены.</p>
+                    </div>
+
+                    <!-- 19 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">ШБ</div>
+                                <div class="user-meta">
+                                    <h4>Шариз Б.</h4>
+                                    <span>Знаток 7 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">26 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Огромный выбор духов на любой вкус. Я давно беру только у них. Доброжелательное и быстрое обслуживание.</p>
+                    </div>
+
+                    <!-- 20 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">MM</div>
+                                <div class="user-meta">
+                                    <h4>Madina Madina</h4>
+                                    <span>Знаток 4 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">26 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Впервые купила духи по рекомендации подруги. С тех пор являюсь постоянным покупателем, заказываю уже третий год в Москву.</p>
+                    </div>
+
+                    <!-- 21 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">РА</div>
+                                <div class="user-meta">
+                                    <h4>Рустам А.</h4>
+                                    <span>Знаток 3 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">27 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Отличные духи, стойкие, хорошего качества!</p>
+                    </div>
+
+                    <!-- 22 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">МТ</div>
+                                <div class="user-meta">
+                                    <h4>мурадин т.</h4>
+                                    <span>Знаток 3 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">26 мая 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Самый лучший магазин. Рекомендую. Ребята лучше из лучших!</p>
+                    </div>
+
+                    <!-- 23 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">АК</div>
+                                <div class="user-meta">
+                                    <h4>Аслан Керефов</h4>
+                                    <span>Знаток 6 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">15 марта 2024</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Самый лучший магазин парфюма в нашем городе.</p>
+                    </div>
+
+                    <!-- 24 -->
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-block">
+                                <div class="user-avatar">АШ</div>
+                                <div class="user-meta">
+                                    <h4>Астик Шинахов</h4>
+                                    <span>Знаток 7 ур.</span>
+                                </div>
+                            </div>
+                            <span class="review-date">10 марта 2025</span>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">Самые бомбовые! Доступность и качество.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Amenities -->
+        <section id="amenities">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Услуги и Удобства</h2>
+                </div>
+                <div class="amenities-list">
+                    <div class="amenity-badge"><i class="fa-regular fa-credit-card"></i> Оплата картой</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-truck"></i> Доставка</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-store"></i> Самовывоз</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-certificate"></i> Подарочные сертификаты</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-star-and-crescent"></i> Халал</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-gift"></i> Подарочные наборы</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-parking"></i> Парковка</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-wheelchair"></i> Доступность (Инвалидность)</div>
+                    <div class="amenity-badge"><i class="fa-solid fa-recycle"></i> Экология</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- О нас -->
+                <div class="footer-col">
+                    <div class="logo" style="font-size: 1.5rem; margin-bottom: 15px;">BS Parfum</div>
+                    <p style="color:#777; font-size:0.8rem;">
+                        Магазин нишевой парфюмерии в Нальчике. Качество, которому доверяют.
+                    </p>
+                </div>
+                
+                <!-- График работы -->
+                <div class="footer-col">
+                    <h4>График работы</h4>
+                    <div class="schedule-box">
+                        <div class="schedule-item">
+                            <span>Пн-Чт, Сб-Вс:</span>
+                            <span>11:00–20:00</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span style="color:var(--primary-gold);">Пятница:</span>
+                            <span>14:00–20:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Контакты -->
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <div class="contact-row">
+                        <i class="fa-solid fa-phone" style="color:var(--primary-gold)"></i>
+                        <a href="tel:+79657690707" style="font-weight:600; font-size:1.1rem; color:#fff;">+7 (965) 769-07-07</a>
+                    </div>
+                    <div class="contact-row">
+                        <i class="fa-solid fa-location-dot" style="color:var(--primary-gold)"></i>
+                        <span>Нальчик, ул. Гоголя, 39<br>1 этаж (справа от входа)</span>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2026 BS Parfum. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
